@@ -3,9 +3,8 @@
    main.js
    ========================================== */
 
-/* ── Replace these two values before going live ───────────────────────────── */
-const FORMSPREE_ID       = 'mvzwrljq';   // e.g. 'xpwzabcd'
-const RECAPTCHA_SITE_KEY = '6LcN24gsAAAAADQZrc7QmmlS8Rrt4Xe_AGt83NCa';  // v3 site key
+/* ── Replace this value before going live ─────────────────────────────────── */
+const FORMSPREE_ID = 'mvzwrljq';   // e.g. 'xpwzabcd'
 /* ─────────────────────────────────────────────────────────────────────────── */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -58,14 +57,10 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.textContent = 'Sending…';
 
     try {
-      // 1. Get reCAPTCHA v3 token
-      const token = await grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: 'contact' });
-
-      // 2. Build form data (includes all named fields)
+      // 1. Build form data (includes all named fields + cf-turnstile-response from widget)
       const data = new FormData(form);
-      data.set('g-recaptcha-response', token);
 
-      // 3. POST to Formspree
+      // 2. POST to Formspree
       const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: 'POST',
         body: data,
@@ -90,6 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
       feedback.textContent = err.message || 'Something went wrong. Please try again.';
       btn.textContent = 'Send Message';
       btn.disabled = false;
+      if (typeof turnstile !== 'undefined') turnstile.reset();
     }
   });
 

@@ -177,7 +177,7 @@
             <label for="message">Message</label>
             <textarea id="message" name="message" placeholder="Tell me about your project or event…" required></textarea>
           </div>
-          <input type="hidden" name="g-recaptcha-response" />
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAACqQgj_vMKoE1YJE"></div>
           <button type="submit" class="btn-submit">Send Message</button>
           <div id="formFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
         </form>
@@ -262,7 +262,7 @@
     </div>
   </footer>
 
-  <script src="https://www.google.com/recaptcha/api.js?render=6LcN24gsAAAAADQZrc7QmmlS8Rrt4Xe_AGt83NCa"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script src="js/main.js"></script>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
