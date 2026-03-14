@@ -3,9 +3,7 @@
    main.js
    ========================================== */
 
-/* ── Replace this value before going live ─────────────────────────────────── */
-const FORMSPREE_ID = 'mvzwrljq';   // e.g. 'xpwzabcd'
-/* ─────────────────────────────────────────────────────────────────────────── */
+const FORMSPREE_ID = 'mvzwrljq'; 
 
 document.addEventListener('DOMContentLoaded', () => {
 
