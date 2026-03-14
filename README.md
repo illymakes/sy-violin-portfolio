@@ -33,6 +33,33 @@ Static HTML/CSS/JS site with no build tools or frameworks — just handcrafted c
 
 ---
 
+## SEO
+
+The site is optimized for local search (targeting queries like "wedding violinist Buffalo NY", "violin session recording Western New York", etc.).
+
+### On-page
+- Keyword-rich `<title>` and `<meta name="description">` on every page
+- `<link rel="canonical">` on every page to prevent duplicate content penalties
+- Open Graph and Twitter Card tags for rich social sharing previews
+- `robots.txt` allowing all crawlers, pointing to the sitemap
+- `sitemap.xml` listing all pages with priorities and change frequencies
+
+### Structured data (JSON-LD)
+`index.html` includes full Schema.org structured data:
+- **`Person`** — name, job title, address (Buffalo, NY), area served, email, social profiles, and a full `hasOfferCatalog` listing each service
+- **`LocalBusiness`** — geo coordinates, price range, area served
+
+`services.html` includes `ItemList` + `Service` schema for each individual offering.
+
+These feed directly into Google's Knowledge Panel and local search rankings.
+
+### External tools (not in this repo)
+- **[Google Business Profile](https://business.google.com)** — registers the business in Google Maps and the local "map pack"
+- **[Google Search Console](https://search.google.com/search-console)** — sitemap submitted for active indexing and performance monitoring
+- **[Bing Webmaster Tools](https://www.bing.com/webmasters)** — same sitemap submitted for Bing/DuckDuckGo coverage
+
+---
+
 ## Deployment
 
 Pushes to `main` automatically deploy to Hostinger via the [FTP Deploy Action](https://github.com/SamKirkland/FTP-Deploy-Action).
@@ -57,6 +84,8 @@ sy-violin-portfolio/
 ├── services.html
 ├── media.html
 ├── contact.html
+├── robots.txt
+├── sitemap.xml
 ├── css/
 │   └── styles.css
 ├── js/
