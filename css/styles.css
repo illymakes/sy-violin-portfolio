@@ -201,9 +201,9 @@ nav {
 .hero {
   position: relative;
   width: 100%;
-  height: 65vh;
+  height: 55vh;
   min-height: 380px;
-  max-height: 600px;
+  max-height: 650px;
   overflow: hidden;
 }
 
@@ -797,7 +797,7 @@ section {
 footer {
   background: var(--color-dark);
   color: rgba(255,255,255,0.55);
-  padding: 52px 8% 36px;
+  padding: 36px 8% 24px;
 }
 
 .footer-inner {
@@ -807,7 +807,7 @@ footer {
   align-items: start;
   max-width: 1100px;
   margin: 0 auto;
-  padding-bottom: 40px;
+  padding-bottom: 28px;
   border-bottom: 1px solid rgba(255,255,255,0.12);
 }
 
@@ -891,7 +891,7 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 28px;
+  padding-top: 20px;
   font-size: 11px;
   color: rgba(255,255,255,0.3);
   max-width: 1100px;
@@ -1030,5 +1030,38 @@ footer {
 
   .services-section {
     padding: 60px 6%;
+  }
+}
+
+/* Short-viewport desktops (e.g. high-DPI 14" laptops at 1280×800 CSS px) */
+@media (max-height: 850px) and (min-width: 768px) {
+
+  :root {
+    --nav-height: 90px;
+  }
+
+  .header-top {
+    padding: 10px 40px 8px;
+  }
+
+  .header-logo img {
+    height: 44px;
+  }
+
+  .nav-list {
+    padding: 8px 0;
+  }
+
+  .hero {
+    height: 46vh;
+    max-height: 480px;
+  }
+
+  .hero-content {
+    padding: 0 5% 5%;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 7rem);
   }
 }
