@@ -23,3 +23,6 @@ desktop.ini
 *.log
 *.tmp
 *.bak
+
+# Each Hostinger website manages its own root server configuration
+/.htaccess
