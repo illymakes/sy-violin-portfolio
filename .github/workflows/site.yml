@@ -1,4 +1,4 @@
-name: Check and deploy website
+name: Check website
 
 on:
   push:
@@ -10,75 +10,22 @@ on:
 permissions:
   contents: read
 
-# Never interrupt an FTPS transfer halfway through writing the website.
 concurrency:
   group: website-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   check:
     name: Check website
     runs-on: ubuntu-24.04
+
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+
       - name: Validate HTML, CMS content and assets
         run: python3 tools/check_site.py
+
       - name: Check PHP metadata wrapper syntax
         run: php -l render-page.php
-
-  deploy:
-    name: Deploy selected branch
-    needs: check
-    if: >-
-      github.event_name != 'pull_request' &&
-      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/preview')
-    runs-on: ubuntu-24.04
-    environment:
-      name: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
-      url: ${{ github.ref_name == 'main' && 'https://shannonstrings.com' || 'https://preview.shannonstrings.com' }}
-    steps:
-      - name: Explain initial setup state
-        if: vars.DEPLOY_ENABLED != 'true'
-        run: echo 'Website checks passed. Deployment is disabled until DEPLOY_ENABLED is true in this GitHub environment.'
-
-      - uses: actions/checkout@v6
-        if: vars.DEPLOY_ENABLED == 'true'
-        with:
-          persist-credentials: false
-
-      - name: Validate destination and prepare website files
-        if: vars.DEPLOY_ENABLED == 'true'
-        run: python3 tools/package_site.py --environment "$DEPLOY_ENVIRONMENT" --check-destination
-        env:
-          DEPLOY_ENVIRONMENT: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
-          DEPLOY_BRANCH: ${{ github.ref_name }}
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
-          PREVIEW_ORIGIN_TOKEN: ${{ secrets.PREVIEW_ORIGIN_TOKEN }}
-
-      - name: Check the actual files to deploy
-        if: vars.DEPLOY_ENABLED == 'true'
-        run: python3 tools/check_site.py --directory deploy
-
-      - name: Upload website over FTPS
-        if: vars.DEPLOY_ENABLED == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: 21
-          protocol: ftps
-          security: strict
-          local-dir: ./deploy/
-          server-dir: ${{ vars.FTP_SERVER_DIR }}
-          state-name: .shannonstrings-deploy-state.json
-          dangerous-clean-slate: false
-          log-level: minimal
-          exclude: |
-            **/.git*
-            **/.git*/**
