@@ -1,0 +1,7 @@
+# Place this in the NEW, EMPTY preview document root as .htaccess before uploading the first build.
+# The authenticated preview deployment replaces it with the generated origin gate.
+# Never upload this file to the production website.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [L]
+RewriteRule ^ - [F,L]

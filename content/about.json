@@ -1,0 +1,22 @@
+{
+  "seo": {
+    "title": "About Shannon Yardley | Professional Violinist in Buffalo, NY",
+    "description": "Shannon Yardley is a classically trained violinist based in Buffalo, NY. Learn about her journey from studying at age three to performing in symphonies, weddings, and studio sessions.",
+    "image": "/images/shannon-photo.png",
+    "imageAlt": "Shannon Yardley, professional violinist",
+    "ogTitle": "About Shannon Yardley | Professional Violinist in Buffalo, NY",
+    "ogDescription": "Classically trained violinist based in Buffalo, NY. Available for weddings, live events, and studio recording across Western New York.",
+    "twitterTitle": "About Shannon Yardley | Professional Violinist in Buffalo, NY",
+    "twitterDescription": "Classically trained violinist based in Buffalo, NY. Available for weddings, live events, and studio recording.",
+    "ogType": "profile"
+  },
+  "photo": "/images/shannon-photo.png",
+  "photoAlt": "Shannon Yardley, violinist",
+  "photoCaption": "Shannon Yardley — Violinist",
+  "location": "Buffalo, NY",
+  "greeting": "Hi, I'm",
+  "highlightedName": "Shannon Yardley.",
+  "body": "<p>My music career began at 3 years old when I was inspired by the Disney's Young Musicians Symphony Orchestra commercial. Whenever it appeared on the television, I would air bow the violinists and my parents decided to have me take lessons at the Suzuki School.</p>\n\n        <p>At 6 years old I won a competition where Rachel Barton took notice and advised me to take lessons at the Music Institute of Chicago. For 3 years I took private lessons under Sang Mee Lee who helped improve my skills exponentially. At MIC I also took part in the chamber ensemble and recitals. I then was instructed by Kassie Meeks for 3 years.</p>\n\n        <p>When I was 17, I took part in the NWI Youth Symphony Orchestra in the first violin section. I had the opportunity to go on tour in Austria and Germany with them. It was the most immersive experience playing the music where it originated.</p>\n\n        <p>As time went on, I continued playing in local theater groups, weddings and funerals while I was in college.</p>",
+  "buttonText": "Work With Me",
+  "buttonUrl": "/contact.html"
+}

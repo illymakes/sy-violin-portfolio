@@ -1,0 +1,19 @@
+{
+  "seo": {
+    "title": "Music & Videos | Shannon Yardley, Violinist — Buffalo, NY",
+    "description": "Watch and listen to Shannon Yardley perform — violin videos and audio recordings from live events, weddings, and studio sessions in Buffalo, NY.",
+    "image": "/images/hero-banner.png",
+    "imageAlt": "Shannon Yardley performing violin",
+    "ogTitle": "Music & Videos | Shannon Yardley, Violinist — Buffalo, NY",
+    "ogDescription": "Watch and listen to Shannon Yardley perform violin — live events, weddings, and studio recordings.",
+    "twitterTitle": "Music & Videos | Shannon Yardley, Violinist — Buffalo, NY",
+    "twitterDescription": "Watch and listen to Shannon Yardley perform violin — live events, weddings, and studio recordings.",
+    "ogType": "website"
+  },
+  "title": "Music & Videos",
+  "description": "<p>Live performances and recordings.</p>",
+  "emptyTitle": "Coming Soon",
+  "emptyMessage": "<p>Video and audio recordings of Shannon performing are on their way. Check back soon — or follow on social media for sneak previews.</p>",
+  "placeholderImage": "/images/logo-icon-dark.png",
+  "items": []
+}

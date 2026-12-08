@@ -1,0 +1,33 @@
+{
+  "name": "Shannon Yardley",
+  "jobTitle": "Professional Violinist",
+  "location": "Buffalo, NY",
+  "email": "syardleyviolin@gmail.com",
+  "logo": "/images/logo-black.png",
+  "compactLogo": "/images/logo-icon-dark.png",
+  "footerLogo": "/images/logo-white.png",
+  "logoAlt": "Shannon Yardley",
+  "favicon": "/images/favicon-dark.png",
+  "headerButtonText": "Contact Me",
+  "footerDescription": "Versatile violinist for events, theater, weddings, and studio recording.",
+  "contactSidebarHeading": "Connect",
+  "contactLocationPrefix": "Based in",
+  "contactAvailability": "Available for local and travel engagements.",
+  "socialLinks": [
+    {
+      "label": "Instagram",
+      "platform": "instagram",
+      "url": "https://www.instagram.com/shannonstrings"
+    },
+    {
+      "label": "YouTube",
+      "platform": "youtube",
+      "url": "https://youtube.com/@shannonstrings"
+    },
+    {
+      "label": "TikTok",
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@shannonstrings"
+    }
+  ]
+}
