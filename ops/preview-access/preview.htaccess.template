@@ -1,0 +1,39 @@
+# Generated for the independent preview website ONLY.
+# Cloudflare Access authenticates the visitor. A private header prevents ordinary direct-origin access.
+# This is shared-secret origin protection, not Access JWT validation.
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Never serve source/configuration/deployment dotfiles.
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+
+# Allow only this preview virtual host, even if another hostname points to the same root.
+RewriteCond %{HTTP_HOST} !^preview\.shannonstrings\.com(?::443)?$ [NC]
+RewriteRule ^ - [F,L]
+
+# Narrow certificate-validation exception. A matching Cloudflare Access exception may be needed.
+RewriteRule ^\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [L]
+
+# Cloudflare overwrites this REQUEST header. Never expose its value to a browser.
+RewriteCond %{HTTP:X-Preview-Origin-Key} !^__PREVIEW_ORIGIN_TOKEN__$
+RewriteRule ^ - [F,L]
+
+# Never expose repository internals if an old upload left them on the server.
+RewriteRule ^(?:ops|scripts|tools|tests|docs)(?:/|$) - [F,L,NC]
+
+# Only this fixed PHP metadata renderer is allowed, after both gates above.
+# Internal HTML rewrites re-enter these rules and must pass the gates again.
+RewriteRule ^render-page\.php$ - [L]
+RewriteRule \.(?:php(?:\d+|s)?|phtml|pht|phar|cgi|fcgi|pl|py|rb|sh)(?:[./]|$) - [F,L,NC]
+
+# Keep ordinary public HTML URLs and their original query strings.
+RewriteRule ^(?:index\.html)?$ render-page.php [L]
+RewriteRule ^(?:about|services|media|contact)\.html$ render-page.php [L]
+
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header always set Cache-Control "private, no-store, max-age=0"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>

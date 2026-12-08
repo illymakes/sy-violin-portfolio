@@ -1,4 +1,16 @@
-# OS files
+# Deployment staging and leftovers from the superseded first patch
+deploy/
+node_modules/
+dist/
+test-results/
+playwright-report/
+__pycache__/
+
+# Machine-local configuration and deployment state
+.env
+.env.*
+.ftp-deploy-sync-state.json
+.shannonstrings-deploy-state.json
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -11,8 +23,3 @@ desktop.ini
 *.log
 *.tmp
 *.bak
-
-# If you ever add Node/npm later
-node_modules/
-package-lock.json
-.env

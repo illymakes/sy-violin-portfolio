@@ -1,0 +1,19 @@
+# BEGIN Shannon Strings CMS metadata
+# Append this snippet to the production site's EXISTING .htaccess once.
+# Keep Hostinger's HTTPS/hostname rules above it. Do not replace the existing file.
+# Hostinger must have PHP enabled. The public URLs remain ordinary HTML URLs.
+Options -MultiViews
+RewriteEngine On
+
+# Internal project files are never public website content.
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+RewriteRule ^(?:ops|scripts|tools|tests|docs)(?:/|$) - [F,L,NC]
+
+# The original request path selects the page inside render-page.php.
+# Existing query strings (such as contact-form selections) remain intact.
+# The file checks keep the existing HTML working before the first CMS upload.
+RewriteCond %{DOCUMENT_ROOT}/render-page.php -f
+RewriteRule ^(?:index\.html)?$ render-page.php [L]
+RewriteCond %{DOCUMENT_ROOT}/render-page.php -f
+RewriteRule ^(?:about|services|media|contact)\.html$ render-page.php [L]
+# END Shannon Strings CMS metadata

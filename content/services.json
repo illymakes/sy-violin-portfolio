@@ -1,0 +1,50 @@
+{
+  "seo": {
+    "title": "Violin Services | Weddings, Live Events & Session Recording — Buffalo, NY",
+    "description": "Hire Shannon Yardley for wedding violin, live event performance, theater productions, and studio session recording in Buffalo, NY and Western New York.",
+    "image": "/images/hero-banner.png",
+    "imageAlt": "Shannon Yardley performing violin at a live event",
+    "ogTitle": "Violin Services | Weddings, Live Events & Session Recording — Buffalo, NY",
+    "ogDescription": "Hire Shannon Yardley for wedding violin, live events, theater, and studio session recording in Buffalo, NY and Western New York.",
+    "twitterTitle": "Violin Services | Weddings, Live Events & Session Recording — Buffalo, NY",
+    "twitterDescription": "Hire Shannon Yardley for wedding violin, live events, theater, and studio recording in Buffalo, NY.",
+    "ogType": "website"
+  },
+  "title": "Services",
+  "introduction": "Live performances, studio sessions, and everything in between.",
+  "availabilityLabel": "Available for:",
+  "items": [
+    {
+      "name": "Live Events",
+      "inquiryValue": "live-events",
+      "cardSubtitle": "Weddings · Theater · Events",
+      "image": "/images/service-live-events.png",
+      "imageAlt": "Live event performance",
+      "description": "<p>Whether it's an elegant wedding ceremony, a theatrical production, a corporate gathering, or a private celebration, Shannon brings a captivating live violin performance tailored to your event's atmosphere. Genres range from classical and romantic standards to contemporary pop and jazz arrangements. Available as a solo performer or as part of a small ensemble.</p>",
+      "availableFor": [
+        "Weddings & Receptions",
+        "Funerals & Memorial Services",
+        "Theater & Musical Productions",
+        "Corporate & Private Events",
+        "Symphonic Performances"
+      ]
+    },
+    {
+      "name": "Session Musician",
+      "inquiryValue": "session",
+      "cardSubtitle": "Studio · Recording · Collaboration",
+      "image": "/images/service-session.jpg",
+      "imageAlt": "Studio session musician",
+      "description": "<p>Need violin on your next track? Shannon brings professional-level studio musicianship to recording projects across all genres—classical, pop, rock, jazz, film scoring, and more. Experienced working with producers, composers, and independent artists to deliver expressive, polished performances that elevate any production.</p>",
+      "availableFor": [
+        "Studio Recording",
+        "Album & EP Projects",
+        "Film & TV Scoring",
+        "Jingles & Commercial Work",
+        "Remote / Home Studio Sessions"
+      ]
+    }
+  ],
+  "buttonText": "Book a Service",
+  "buttonUrl": "/contact.html"
+}

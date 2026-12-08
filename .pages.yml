@@ -1,0 +1,530 @@
+# Pages CMS edits the selected branch. Use preview for client content edits.
+# Publishing to the live site is a separate preview-to-main merge.
+# Keep infrastructure configuration and credentials outside the CMS.
+
+media:
+  input: images
+  output: /images
+  categories:
+  - image
+  extensions:
+  - avif
+  - gif
+  - ico
+  - jpeg
+  - jpg
+  - png
+  - svg
+  - webp
+  rename: safe
+  maxsize: 8MB
+content:
+- name: global_content
+  label: Site-wide content
+  type: group
+  items:
+  - name: site
+    label: Site settings
+    type: file
+    path: content/site.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: name
+      label: Performer name
+      type: string
+      required: true
+      description: Before saving, select the preview branch. A save deploys the updated content to the
+        private preview; publishing is a separate preview-to-main merge.
+    - name: jobTitle
+      label: Professional title
+      type: string
+      required: true
+    - name: location
+      label: Location
+      type: string
+      required: true
+    - name: email
+      label: Contact email
+      type: string
+      required: true
+      description: Public contact address used in the header, contact section and structured data.
+      pattern:
+        regex: ^[^\s@]+@[^\s@]+\.[^\s@]+$
+        message: Enter an email address such as name@example.com.
+    - name: logo
+      label: Header logo
+      type: image
+      required: true
+    - name: compactLogo
+      label: Compact header logo
+      type: image
+      required: true
+    - name: footerLogo
+      label: Footer logo
+      type: image
+      required: true
+    - name: logoAlt
+      label: Logo description
+      type: string
+      required: true
+      description: Describe what the image shows for people using screen readers. Avoid starting with
+        “image of”.
+    - name: favicon
+      label: Browser tab icon
+      type: image
+      required: true
+    - name: headerButtonText
+      label: Header contact button
+      type: string
+      required: true
+    - name: footerDescription
+      label: Footer description
+      type: text
+    - name: contactSidebarHeading
+      label: Contact sidebar heading
+      type: string
+      required: true
+    - name: contactLocationPrefix
+      label: Text before the location
+      type: string
+      description: 'For example: Based in. The location field is added after this text.'
+    - name: contactAvailability
+      label: Availability note
+      type: text
+    - name: socialLinks
+      label: Social profiles
+      type: object
+      description: Drag profiles to change their order. The email link is generated from the contact email
+        field.
+      fields:
+      - name: label
+        label: Accessible link label
+        type: string
+        required: true
+      - name: platform
+        label: Platform
+        type: select
+        required: true
+        description: Selects the matching Bootstrap Icon.
+        options:
+          values:
+          - instagram
+          - youtube
+          - tiktok
+      - name: url
+        label: Profile URL
+        type: string
+        required: true
+        description: Use the full https:// profile address.
+        pattern:
+          regex: ^https://[^\s]+$
+          message: Use a full https:// URL.
+      list: true
+- name: page_content
+  label: Pages
+  type: group
+  items:
+  - name: home
+    label: Home
+    type: file
+    path: content/home.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: seo
+      label: Search and sharing
+      component: seo
+      required: true
+      description: Hostinger adds these fields to the page HTML for search engines and sharing previews.
+        Check the preview before publishing. Blank optional sharing fields use the page title and description.
+    - name: hero
+      label: Hero banner
+      type: object
+      required: true
+      description: Before saving, select the preview branch. A save deploys the updated content to the
+        private preview; publishing is a separate preview-to-main merge.
+      fields:
+      - name: image
+        label: Banner image
+        type: image
+        required: true
+      - name: imageAlt
+        label: Banner image description
+        type: string
+        required: true
+        description: Describe what the image shows for people using screen readers. Avoid starting with
+          “image of”.
+      - name: eyebrow
+        label: Small heading
+        type: string
+        required: true
+      - name: title
+        label: Main heading
+        type: string
+        required: true
+      - name: position
+        label: Image crop position
+        type: select
+        description: Choose which part of the banner stays visible when the image is cropped on different
+          screens.
+        options:
+          values:
+          - center 40%
+          - center center
+          - center top
+          - center bottom
+          - left center
+          - right center
+        default: center 40%
+    - name: introduction
+      label: Introduction
+      type: rich-text
+      required: true
+      description: Use the visual editor for paragraphs, bold, italics, lists and links. Do not paste
+        scripts, forms or video embed code.
+      options:
+        format: html
+        media: false
+    - name: servicesEyebrow
+      label: Services small heading
+      type: string
+      required: true
+    - name: servicesTitle
+      label: Services heading
+      type: string
+      required: true
+  - name: about
+    label: About
+    type: file
+    path: content/about.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: seo
+      label: Search and sharing
+      component: seo
+      required: true
+      description: Hostinger adds these fields to the page HTML for search engines and sharing previews.
+        Check the preview before publishing. Blank optional sharing fields use the page title and description.
+    - name: photo
+      label: Biography photo
+      type: image
+      required: true
+    - name: photoAlt
+      label: Photo description
+      type: string
+      required: true
+      description: Describe what the image shows for people using screen readers. Avoid starting with
+        “image of”.
+    - name: photoCaption
+      label: Photo caption
+      type: string
+    - name: location
+      label: Location label
+      type: string
+    - name: greeting
+      label: Greeting
+      type: string
+      required: true
+      description: The text before the highlighted name, such as Hi, I’m.
+    - name: highlightedName
+      label: Highlighted name
+      type: string
+      required: true
+    - name: body
+      label: Biography
+      type: rich-text
+      required: true
+      description: Use the visual editor for paragraphs, bold, italics, lists and links. Do not paste
+        scripts, forms or video embed code.
+      options:
+        format: html
+        media: false
+    - name: buttonText
+      label: Contact button text
+      type: string
+      required: true
+    - name: buttonUrl
+      label: Contact button link
+      type: string
+      required: true
+      description: Use a full https:// address for external links or a site path such as /contact.html
+        for this website.
+  - name: services
+    label: Services
+    type: file
+    path: content/services.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: seo
+      label: Search and sharing
+      component: seo
+      required: true
+      description: Hostinger adds these fields to the page HTML for search engines and sharing previews.
+        Check the preview before publishing. Blank optional sharing fields use the page title and description.
+    - name: title
+      label: Page heading
+      type: string
+      required: true
+      description: Before saving, select the preview branch. A save deploys the updated content to the
+        private preview; publishing is a separate preview-to-main merge.
+    - name: introduction
+      label: Page introduction
+      type: text
+    - name: availabilityLabel
+      label: Availability label
+      type: string
+      description: Appears above each service’s list of available occasions.
+    - name: items
+      label: Services
+      type: object
+      description: These services appear on the Home and Services pages and in the contact form. Drag
+        to change their order.
+      fields:
+      - name: name
+        label: Service name
+        type: string
+        required: true
+      - name: inquiryValue
+        label: Form option ID
+        type: string
+        required: true
+        description: A unique stable ID used by the contact form. Keep existing IDs unchanged; use lowercase
+          words joined by hyphens for new services.
+        pattern:
+          regex: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+          message: Use lowercase letters, numbers and single hyphens, such as live-events.
+      - name: cardSubtitle
+        label: Card small heading
+        type: string
+      - name: image
+        label: Service image
+        type: image
+        required: true
+      - name: imageAlt
+        label: Service image description
+        type: string
+        required: true
+        description: Describe what the image shows for people using screen readers. Avoid starting with
+          “image of”.
+      - name: description
+        label: Service description
+        type: rich-text
+        required: true
+        description: Use the visual editor for paragraphs, bold, italics, lists and links. Do not paste
+          scripts, forms or video embed code.
+        options:
+          format: html
+          media: false
+      - name: availableFor
+        label: Available for
+        type: string
+        description: Add one occasion or offering per item. Drag to change the order.
+        list: true
+      list: true
+    - name: buttonText
+      label: Booking button text
+      type: string
+      required: true
+    - name: buttonUrl
+      label: Booking button link
+      type: string
+      required: true
+      description: Use a full https:// address for external links or a site path such as /contact.html
+        for this website.
+  - name: media
+    label: Media
+    type: file
+    path: content/media.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: seo
+      label: Search and sharing
+      component: seo
+      required: true
+      description: Hostinger adds these fields to the page HTML for search engines and sharing previews.
+        Check the preview before publishing. Blank optional sharing fields use the page title and description.
+    - name: title
+      label: Page heading
+      type: string
+      required: true
+      description: Before saving, select the preview branch. A save deploys the updated content to the
+        private preview; publishing is a separate preview-to-main merge.
+    - name: description
+      label: Introduction
+      type: rich-text
+      description: Use the visual editor for paragraphs, bold, italics, lists and links. Do not paste
+        scripts, forms or video embed code.
+      options:
+        format: html
+        media: false
+    - name: emptyTitle
+      label: Heading when no items exist
+      type: string
+      required: true
+    - name: emptyMessage
+      label: Message when no items exist
+      type: rich-text
+      required: true
+      description: Use the visual editor for paragraphs, bold, italics, lists and links. Do not paste
+        scripts, forms or video embed code.
+      options:
+        format: html
+        media: false
+    - name: placeholderImage
+      label: Placeholder image
+      type: image
+      description: Optional decorative image shown on the coming-soon screen while the media list is empty.
+    - name: items
+      label: Media items
+      type: object
+      description: Leave this list empty to show the coming-soon message. Add recordings or videos here,
+        then drag them into the order you want.
+      fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: rich-text
+        description: Use the visual editor for paragraphs, bold, italics, lists and links. Do not paste
+          scripts, forms or video embed code.
+        options:
+          format: html
+          media: false
+      - name: thumbnail
+        label: Thumbnail
+        type: image
+      - name: thumbnailAlt
+        label: Thumbnail description
+        type: string
+        description: Describe what the image shows for people using screen readers. Avoid starting with
+          “image of”.
+      - name: url
+        label: Watch or listen link
+        type: string
+        required: true
+        description: Use the full https:// address of a video, recording or performance page.
+        pattern:
+          regex: ^https://[^\s]+$
+          message: Use a full https:// URL.
+      - name: platform
+        label: Platform
+        type: select
+        description: Selects the matching Bootstrap Icon. Choose link for other websites.
+        options:
+          values:
+          - youtube
+          - instagram
+          - tiktok
+          - audio
+          - video
+          - link
+        default: link
+      - name: linkText
+        label: Link text
+        type: string
+        description: 'For example: Watch performance or Listen to recording.'
+      list: true
+  - name: contact
+    label: Contact
+    type: file
+    path: content/contact.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: seo
+      label: Search and sharing
+      component: seo
+      required: true
+      description: Hostinger adds these fields to the page HTML for search engines and sharing previews.
+        Check the preview before publishing. Blank optional sharing fields use the page title and description.
+    - name: title
+      label: Page heading
+      type: string
+      required: true
+      description: Before saving, select the preview branch. A save deploys the updated content to the
+        private preview; publishing is a separate preview-to-main merge.
+    - name: introduction
+      label: Page introduction
+      type: text
+    - name: formEyebrow
+      label: Form small heading
+      type: string
+      required: true
+    - name: formTitle
+      label: Form heading
+      type: string
+      required: true
+    - name: submitLabel
+      label: Send button text
+      type: string
+      required: true
+    - name: successMessage
+      label: Successful submission message
+      type: text
+      required: true
+      description: Shown only after the form provider confirms the message was accepted.
+components:
+  seo:
+    type: object
+    fields:
+    - name: title
+      label: Search title
+      type: string
+      required: true
+      description: A clear, descriptive page title. Include the service and location where useful.
+    - name: description
+      label: Search description
+      type: text
+      required: true
+      description: A concise summary of this page for search engines. The snippet shown in search can
+        vary.
+    - name: image
+      label: Sharing image
+      type: image
+      description: Used for social sharing. A wide image works well.
+    - name: imageAlt
+      label: Sharing image description
+      type: string
+      description: Describe what the image shows for people using screen readers. Avoid starting with
+        “image of”.
+    - name: ogTitle
+      label: Social sharing title
+      type: string
+      description: Optional. Leave blank to use the search title.
+    - name: ogDescription
+      label: Social sharing description
+      type: text
+      description: Optional. Leave blank to use the search description.
+    - name: twitterTitle
+      label: X / Twitter sharing title
+      type: string
+      description: Optional. Leave blank to use the search title.
+    - name: twitterDescription
+      label: X / Twitter sharing description
+      type: text
+      description: Optional. Leave blank to use the search description.
+    - name: ogType
+      label: Social sharing page type
+      type: select
+      description: Use profile for the About page and website for the other portfolio pages.
+      options:
+        values:
+        - website
+        - profile
+      default: website
+settings:
+  content:
+    merge: true
+  cache: true
